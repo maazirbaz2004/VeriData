@@ -6,6 +6,7 @@ from pathlib import Path
 from veridata.agent.session import Session
 from veridata.app.compat import st
 from veridata.contracts.findings import Finding
+from veridata.reporting.charts import plot_finding
 from veridata.reporting.facts import FactRegistry, build_facts
 from veridata.reporting.narration import explain_finding
 
@@ -64,9 +65,14 @@ def render_findings(sess: Session | None) -> None:
                 )
 
             with c2:
-                # Chart
+                # Chart (generate on-the-fly if batch run didn't write it yet)
                 chart_path = sess.out_dir / f"{f.hypothesis.id}.png"
+                if not chart_path.exists():
+                    try:
+                        plot_finding(f, sess.df, reg=reg, out_path=chart_path)
+                    except Exception:
+                        pass
                 if chart_path.exists():
                     st.image(str(chart_path), caption=f"{col_a} vs {col_b}", use_container_width=True)
                 else:
-                    st.caption("Distribution plot generated during test.")
+                    st.caption("Distribution plot unavailable for this finding.")

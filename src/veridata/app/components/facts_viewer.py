@@ -5,6 +5,7 @@ from __future__ import annotations
 import pandas as pd
 from veridata.agent.session import Session
 from veridata.app.compat import st
+from veridata.reporting.facts import build_facts
 
 
 def render_facts_viewer(sess: Session | None) -> None:
@@ -29,8 +30,9 @@ def render_facts_viewer(sess: Session | None) -> None:
 
     if chosen_label:
         finding = options[chosen_label]
+        facts_list = finding.facts or build_facts(finding)
         records = []
-        for fact in finding.facts:
+        for fact in facts_list:
             records.append({
                 "Fact Key": fact.key,
                 "Displayed String": fact.display,
