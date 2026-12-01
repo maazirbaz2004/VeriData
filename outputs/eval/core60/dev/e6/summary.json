@@ -1,0 +1,50 @@
+{
+  "suite": "core60",
+  "split": "dev",
+  "n_hypotheses_checked": 615,
+  "overall_aware_accuracy": 1.0,
+  "overall_naive_accuracy": 0.5186991869918699,
+  "overall_nonparam_accuracy": 0.7073170731707317,
+  "by_relationship": [
+    {
+      "relationship": "categorical_vs_categorical",
+      "n": 75,
+      "aware_acc": 1.0,
+      "naive_acc": 0.68,
+      "nonparam_acc": 0.32
+    },
+    {
+      "relationship": "numeric_vs_binary",
+      "n": 310,
+      "aware_acc": 1.0,
+      "naive_acc": 0.36129032258064514,
+      "nonparam_acc": 0.9064516129032258
+    },
+    {
+      "relationship": "numeric_vs_categorical",
+      "n": 160,
+      "aware_acc": 1.0,
+      "naive_acc": 0.75625,
+      "nonparam_acc": 0.375
+    },
+    {
+      "relationship": "numeric_vs_numeric",
+      "n": 70,
+      "aware_acc": 1.0,
+      "naive_acc": 0.5,
+      "nonparam_acc": 1.0
+    }
+  ],
+  "consequence_accuracy": {
+    "assumption_aware": {
+      "n_cells": 101,
+      "size_ok_rate": 0.9405940594059405,
+      "max_type1_size": 0.0975609756097561
+    },
+    "naive": {
+      "n_cells": 101,
+      "size_ok_rate": 0.8811881188118812,
+      "max_type1_size": 0.103
+    }
+  }
+}

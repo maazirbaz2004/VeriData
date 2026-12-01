@@ -1,0 +1,5 @@
+relationship,n,aware_acc,naive_acc,nonparam_acc
+categorical_vs_categorical,75,1.0,0.68,0.32
+numeric_vs_binary,310,1.0,0.36129032258064514,0.9064516129032258
+numeric_vs_categorical,160,1.0,0.75625,0.375
+numeric_vs_numeric,70,1.0,0.5,1.0

@@ -313,7 +313,7 @@ def suggest_followups_node(state: ChatState) -> dict[str, Any]:
 def update_memory_node(state: ChatState) -> dict[str, Any]:
     """Update conversation history and FocusState."""
     current_focus = state.get("focus") or {}
-    tool_res = state.get("last_tool_result", {})
+    tool_res = state.get("last_tool_result") or {}
     finding_dict = tool_res.get("finding")
     charts = tool_res.get("charts", [])
     chart_path = charts[0] if charts else None
@@ -343,6 +343,8 @@ def update_memory_node(state: ChatState) -> dict[str, Any]:
         "messages": messages,
         "tool_calls_this_turn": 0,
         "user_input": "",
+        "last_intent": state.get("intent"),
+        "last_parsed_args": state.get("parsed_args"),
         "intent": None,
         "parsed_args": None,
     }

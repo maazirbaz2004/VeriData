@@ -71,6 +71,8 @@ class ChatState(TypedDict, total=False):
     user_input: str
     intent: str | None
     parsed_args: dict[str, Any] | None
+    last_intent: str | None
+    last_parsed_args: dict[str, Any] | None
     pending_clarification: dict[str, Any] | None
     focus: dict[str, Any]
     tool_calls_this_turn: int

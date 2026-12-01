@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Pipeline robustness on messy synthetic datasets.}
+\label{tab:table_e8_robustness}
+\begin{tabular}{lrrrrr}
+\toprule
+Variant & System & Reported & Planted Recall & FDP vs Planted & Runtime (s) \\
+\midrule
+clean\_truth & S3\_veridata\_full & 5 & 100.0\% & 20.0\% & 4.72 \\
+clean\_truth & S2\_veridata\_nocorrection & 8 & 100.0\% & 50.0\% & 4.72 \\
+messy\_light & S3\_veridata\_full & 5 & 100.0\% & 20.0\% & 5.30 \\
+messy\_light & S2\_veridata\_nocorrection & 6 & 100.0\% & 33.3\% & 5.30 \\
+messy\_default & S3\_veridata\_full & 5 & 100.0\% & 20.0\% & 4.17 \\
+messy\_default & S2\_veridata\_nocorrection & 7 & 100.0\% & 42.9\% & 4.17 \\
+messy\_heavy & S3\_veridata\_full & 5 & 100.0\% & 20.0\% & 4.04 \\
+messy\_heavy & S2\_veridata\_nocorrection & 7 & 100.0\% & 42.9\% & 4.04 \\
+\bottomrule
+\end{tabular}
+\end{table}

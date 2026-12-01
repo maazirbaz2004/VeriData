@@ -35,7 +35,7 @@ VeriData enforces ten non-negotiable invariants across Phases 1–7 (see `docs/a
 
 ## 5. Evaluation Setup
 
-- **Protocol:** `docs/eval_protocol.md` (Suite: `core60`, Split: `dev`, Git commit: `N/A`).
+- **Protocol:** `docs/eval_protocol.md` (Suite: `core60`, Split: `dev`, Git commit: `1e85a85`).
 - **LLM Baselines status:** `skipped_no_api_key` (Included systems: `deterministic systems only`).
 
 ## 6. Results (E1–E8)
@@ -101,23 +101,60 @@ VeriData enforces ten non-negotiable invariants across Phases 1–7 (see `docs/a
 
 ### E5 — Real Datasets
 
-_Table not generated yet._
+| Dataset | System | Reported | Ref Recovery | Permuted Null FP | Noise Col FP | Split-Half (Strict) | Bootstrap Jaccard |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| insurance | S3_veridata_full | 6 | 100.0% (3/3) | 0.00 | 0.00 | 75.5% | 0.610 |
+| insurance | S2_veridata_nocorrection | 8 | 100.0% (3/3) | 1.62 | 6.25 | 74.5% | 0.579 |
+| telco_churn | S3_veridata_full | 151 | 100.0% (4/4) | 0.00 | 0.00 | 99.5% | 0.991 |
+| telco_churn | S2_veridata_nocorrection | 156 | 100.0% (4/4) | 6.00 | 12.40 | 99.1% | 0.949 |
+| heart_disease | S3_veridata_full | 47 | 100.0% (6/6) | 1.00 | 2.38 | 74.2% | 0.660 |
+| heart_disease | S2_veridata_nocorrection | 50 | 100.0% (6/6) | 3.88 | 9.38 | 69.4% | 0.686 |
+| student_performance | S3_veridata_full | 86 | 100.0% (4/4) | 1.40 | 1.40 | 58.7% | 0.465 |
+| student_performance | S2_veridata_nocorrection | 158 | 100.0% (4/4) | 14.60 | 16.80 | 43.0% | 0.522 |
+| bank_marketing | S3_veridata_full | 68 | 100.0% (5/5) | 0.00 | 0.00 | 98.1% | 0.952 |
+| bank_marketing | S2_veridata_nocorrection | 148 | 100.0% (5/5) | 8.33 | 12.00 | 93.6% | 0.910 |
 
 ![E5 Real Dataset Reliability](figures/fig_e5_real_reliability.png)
 
 ### E6 — Test-Selection Accuracy
 
-- Overall acceptable-set accuracy: VeriData assumption-aware **N/A**, always-parametric **N/A**, always-nonparametric **N/A**.
+- Overall acceptable-set accuracy: VeriData assumption-aware **100.0%**, always-parametric **51.9%**, always-nonparametric **70.7%**.
 
-_Table not generated yet._
+| Relationship | Hypotheses | VeriData Aware | Always Parametric | Always Nonparametric |
+| --- | --- | --- | --- | --- |
+| categorical_vs_categorical | 75 | 100.0% | 68.0% | 32.0% |
+| numeric_vs_binary | 310 | 100.0% | 36.1% | 90.6% |
+| numeric_vs_categorical | 160 | 100.0% | 75.6% | 37.5% |
+| numeric_vs_numeric | 70 | 100.0% | 50.0% | 100.0% |
 
 ### E7 — Chat Evaluation
 
-_Table not generated yet._
+| Metric | Value |
+| --- | --- |
+| Single-turn Intent Accuracy | 95.3% |
+| Single-turn Argument Accuracy | 92.9% |
+| Multi-turn Intent Accuracy | 81.1% |
+| Independent Statistical Answer Correctness | 88.2% |
+| Verified-Number Rate | 100.0% |
+| Causal-Language Violations | 0 |
+| Out-of-Scope & Injection Refusal Rate | 100.0% |
+| Ambiguous Query Clarification Rate | 100.0% |
+| Duplicate-Test Suppression Rate | 100.0% |
+| Follow-up Executability Rate | 100.0% |
+| Mean Turn Latency (ms) | 238.2 |
 
 ### E8 — Robustness on Messy Inputs
 
-_Table not generated yet._
+| Variant | System | Reported | Planted Recall | FDP vs Planted | Runtime (s) |
+| --- | --- | --- | --- | --- | --- |
+| clean_truth | S3_veridata_full | 5 | 100.0% | 20.0% | 4.72 |
+| clean_truth | S2_veridata_nocorrection | 8 | 100.0% | 50.0% | 4.72 |
+| messy_light | S3_veridata_full | 5 | 100.0% | 20.0% | 5.30 |
+| messy_light | S2_veridata_nocorrection | 6 | 100.0% | 33.3% | 5.30 |
+| messy_default | S3_veridata_full | 5 | 100.0% | 20.0% | 4.17 |
+| messy_default | S2_veridata_nocorrection | 7 | 100.0% | 42.9% | 4.17 |
+| messy_heavy | S3_veridata_full | 5 | 100.0% | 20.0% | 4.04 |
+| messy_heavy | S2_veridata_nocorrection | 7 | 100.0% | 42.9% | 4.04 |
 
 ## 7. Discussion & Negative / Nuanced Findings
 

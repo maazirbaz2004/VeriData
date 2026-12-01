@@ -1,0 +1,159 @@
+{
+  "messy_synthetic_variants": [
+    {
+      "variant": "clean_truth",
+      "system": "S3_veridata_full",
+      "n_reported": 5,
+      "planted_recall": 1.0,
+      "fdp_vs_planted": 0.2,
+      "runtime_s": 4.725
+    },
+    {
+      "variant": "clean_truth",
+      "system": "S2_veridata_nocorrection",
+      "n_reported": 8,
+      "planted_recall": 1.0,
+      "fdp_vs_planted": 0.5,
+      "runtime_s": 4.725
+    },
+    {
+      "variant": "messy_light",
+      "system": "S3_veridata_full",
+      "n_reported": 5,
+      "planted_recall": 1.0,
+      "fdp_vs_planted": 0.2,
+      "runtime_s": 5.305
+    },
+    {
+      "variant": "messy_light",
+      "system": "S2_veridata_nocorrection",
+      "n_reported": 6,
+      "planted_recall": 1.0,
+      "fdp_vs_planted": 0.3333333333333333,
+      "runtime_s": 5.305
+    },
+    {
+      "variant": "messy_default",
+      "system": "S3_veridata_full",
+      "n_reported": 5,
+      "planted_recall": 1.0,
+      "fdp_vs_planted": 0.2,
+      "runtime_s": 4.175
+    },
+    {
+      "variant": "messy_default",
+      "system": "S2_veridata_nocorrection",
+      "n_reported": 7,
+      "planted_recall": 1.0,
+      "fdp_vs_planted": 0.42857142857142855,
+      "runtime_s": 4.174
+    },
+    {
+      "variant": "messy_heavy",
+      "system": "S3_veridata_full",
+      "n_reported": 5,
+      "planted_recall": 1.0,
+      "fdp_vs_planted": 0.2,
+      "runtime_s": 4.04
+    },
+    {
+      "variant": "messy_heavy",
+      "system": "S2_veridata_nocorrection",
+      "n_reported": 7,
+      "planted_recall": 1.0,
+      "fdp_vs_planted": 0.42857142857142855,
+      "runtime_s": 4.04
+    }
+  ],
+  "core_subset_n": 8,
+  "core_clean": {
+    "n_datasets": 8,
+    "n_empty": 5,
+    "fdr": 0.0,
+    "mean_fdp_nonempty": 0.0,
+    "recall": 0.6875,
+    "recall_micro": 0.7894736842105263,
+    "precision": 1.0,
+    "fwer_null": 0.0,
+    "pure_null_any_report": 0.0,
+    "mean_fp_null_datasets": 0.0,
+    "mean_reported": 1.875,
+    "mean_fp": 0.0,
+    "fdr_ci_low": 0.0,
+    "fdr_ci_high": 0.0,
+    "mean_fdp_nonempty_ci_low": 0.0,
+    "mean_fdp_nonempty_ci_high": 0.0,
+    "recall_ci_low": 0.25,
+    "recall_ci_high": 1.0,
+    "recall_micro_ci_low": 0.3976470588235298,
+    "recall_micro_ci_high": 1.0,
+    "precision_ci_low": 1.0,
+    "precision_ci_high": 1.0,
+    "fwer_null_ci_low": 0.0,
+    "fwer_null_ci_high": 0.0,
+    "pure_null_any_report_ci_low": 0.0,
+    "pure_null_any_report_ci_high": 0.0,
+    "mean_fp_null_datasets_ci_low": 0.0,
+    "mean_fp_null_datasets_ci_high": 0.0,
+    "mean_reported_ci_low": 0.375,
+    "mean_reported_ci_high": 3.75,
+    "mean_fp_ci_low": 0.0,
+    "mean_fp_ci_high": 0.0
+  },
+  "core_corrupted": {
+    "n_datasets": 8,
+    "n_empty": 5,
+    "fdr": 0.0,
+    "mean_fdp_nonempty": 0.0,
+    "recall": 0.6875,
+    "recall_micro": 0.7894736842105263,
+    "precision": 1.0,
+    "fwer_null": 0.0,
+    "pure_null_any_report": 0.0,
+    "mean_fp_null_datasets": 0.0,
+    "mean_reported": 1.875,
+    "mean_fp": 0.0,
+    "fdr_ci_low": 0.0,
+    "fdr_ci_high": 0.0,
+    "mean_fdp_nonempty_ci_low": 0.0,
+    "mean_fdp_nonempty_ci_high": 0.0,
+    "recall_ci_low": 0.25,
+    "recall_ci_high": 1.0,
+    "recall_micro_ci_low": 0.3976470588235298,
+    "recall_micro_ci_high": 1.0,
+    "precision_ci_low": 1.0,
+    "precision_ci_high": 1.0,
+    "fwer_null_ci_low": 0.0,
+    "fwer_null_ci_high": 0.0,
+    "pure_null_any_report_ci_low": 0.0,
+    "pure_null_any_report_ci_high": 0.0,
+    "mean_fp_null_datasets_ci_low": 0.0,
+    "mean_fp_null_datasets_ci_high": 0.0,
+    "mean_reported_ci_low": 0.375,
+    "mean_reported_ci_high": 3.75,
+    "mean_fp_ci_low": 0.0,
+    "mean_fp_ci_high": 0.0
+  },
+  "edge_cases": [
+    {
+      "scenario_id": "edge_small_n40_p10",
+      "n_rows": 40,
+      "n_cols": 10,
+      "n_hypotheses": 45,
+      "n_infeasible": 10,
+      "fdp": 0.0,
+      "recall": 0.0,
+      "runtime_s": 1.313
+    },
+    {
+      "scenario_id": "edge_wide_n300_p40",
+      "n_rows": 300,
+      "n_cols": 40,
+      "n_hypotheses": 780,
+      "n_infeasible": 0,
+      "fdp": 0.5,
+      "recall": 0.16666666666666666,
+      "runtime_s": 16.939
+    }
+  ]
+}

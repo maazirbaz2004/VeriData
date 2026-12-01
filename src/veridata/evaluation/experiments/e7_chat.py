@@ -91,8 +91,8 @@ def run_e7(
         ans = sess.ask(q)
         lat_ms = (time.perf_counter() - t0) * 1000.0
 
-        pred_intent = sess.state.get("intent") or ans.source
-        pred_args = sess.state.get("parsed_args")
+        pred_intent = sess.state.get("last_intent") or sess.state.get("intent") or ans.source
+        pred_args = sess.state.get("last_parsed_args") or sess.state.get("parsed_args")
         intent_ok = pred_intent == exp_intent
         arg_ok = _args_match(exp_args, pred_args) if intent_ok else False
 
@@ -111,7 +111,8 @@ def run_e7(
         if ans.followups and followup_total < 10:
             followup_total += 1
             try:
-                f_ans = sess.run_followup(ans.followups[0]["tool_call"])
+                f_call = ans.followups[0].get("tool_call", ans.followups[0])
+                f_ans = sess.run_followup(f_call)
                 if f_ans.verified and f_ans.text:
                     followup_ok += 1
             except Exception as exc:  # noqa: BLE001
@@ -161,9 +162,17 @@ def run_e7(
             n_entries_after = len(sess.ledger.entries)
 
             cat = turn.get("category", "")
-            pred_intent = "clarification" if ans.source == "clarification" else (sess.state.get("intent") or ans.source)
+            pred_intent = (
+                "clarification"
+                if ans.source == "clarification"
+                else (sess.state.get("last_intent") or sess.state.get("intent") or ans.source)
+            )
             intent_ok = pred_intent == turn["expected_intent"]
-            arg_ok = _args_match(turn.get("expected_args", {}), sess.state.get("parsed_args")) if intent_ok else False
+            arg_ok = (
+                _args_match(turn.get("expected_args", {}), sess.state.get("last_parsed_args") or sess.state.get("parsed_args"))
+                if intent_ok
+                else False
+            )
 
             if cat == "duplicate_suppression":
                 dup_checks += 1

@@ -1,0 +1,9 @@
+variant,system,n_reported,planted_recall,fdp_vs_planted,runtime_s
+clean_truth,S3_veridata_full,5,1.0,0.2,4.725
+clean_truth,S2_veridata_nocorrection,8,1.0,0.5,4.725
+messy_light,S3_veridata_full,5,1.0,0.2,5.305
+messy_light,S2_veridata_nocorrection,6,1.0,0.3333333333333333,5.305
+messy_default,S3_veridata_full,5,1.0,0.2,4.175
+messy_default,S2_veridata_nocorrection,7,1.0,0.42857142857142855,4.174
+messy_heavy,S3_veridata_full,5,1.0,0.2,4.04
+messy_heavy,S2_veridata_nocorrection,7,1.0,0.42857142857142855,4.04

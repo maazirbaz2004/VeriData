@@ -1,0 +1,313 @@
+{
+  "datasets": [
+    "insurance",
+    "telco_churn",
+    "heart_disease",
+    "student_performance",
+    "bank_marketing"
+  ],
+  "table": [
+    {
+      "dataset": "insurance",
+      "n_rows": 1337,
+      "n_cols": 7,
+      "system": "S3_veridata_full",
+      "n_reported": 6,
+      "ref_recovery_rate": 1.0,
+      "ref_hits": "3/3",
+      "known_null_fp": 0,
+      "perm_mean_fp": 0.0,
+      "noise_mean_fp": 0.0,
+      "split_strict_rep": 0.7553571428571428,
+      "split_loose_rep": 0.9035714285714286,
+      "bootstrap_jaccard": 0.6102195423623995
+    },
+    {
+      "dataset": "insurance",
+      "n_rows": 1337,
+      "n_cols": 7,
+      "system": "S2_veridata_nocorrection",
+      "n_reported": 8,
+      "ref_recovery_rate": 1.0,
+      "ref_hits": "3/3",
+      "known_null_fp": 0,
+      "perm_mean_fp": 1.625,
+      "noise_mean_fp": 6.25,
+      "split_strict_rep": 0.7450396825396826,
+      "split_loose_rep": 0.7450396825396826,
+      "bootstrap_jaccard": 0.5790523464630608
+    },
+    {
+      "dataset": "telco_churn",
+      "n_rows": 7043,
+      "n_cols": 21,
+      "system": "S3_veridata_full",
+      "n_reported": 151,
+      "ref_recovery_rate": 1.0,
+      "ref_hits": "4/4",
+      "known_null_fp": 0,
+      "perm_mean_fp": 0.0,
+      "noise_mean_fp": 0.0,
+      "split_strict_rep": 0.994728128267689,
+      "split_loose_rep": 1.0,
+      "bootstrap_jaccard": 0.9908152734778122
+    },
+    {
+      "dataset": "telco_churn",
+      "n_rows": 7043,
+      "n_cols": 21,
+      "system": "S2_veridata_nocorrection",
+      "n_reported": 156,
+      "ref_recovery_rate": 1.0,
+      "ref_hits": "4/4",
+      "known_null_fp": 0,
+      "perm_mean_fp": 6.0,
+      "noise_mean_fp": 12.4,
+      "split_strict_rep": 0.9910008271298594,
+      "split_loose_rep": 0.9910008271298594,
+      "bootstrap_jaccard": 0.9494552912598276
+    },
+    {
+      "dataset": "heart_disease",
+      "n_rows": 302,
+      "n_cols": 14,
+      "system": "S3_veridata_full",
+      "n_reported": 47,
+      "ref_recovery_rate": 1.0,
+      "ref_hits": "6/6",
+      "known_null_fp": 0,
+      "perm_mean_fp": 1.0,
+      "noise_mean_fp": 2.375,
+      "split_strict_rep": 0.7416087634713557,
+      "split_loose_rep": 0.7807490445128704,
+      "bootstrap_jaccard": 0.6596854879232287
+    },
+    {
+      "dataset": "heart_disease",
+      "n_rows": 302,
+      "n_cols": 14,
+      "system": "S2_veridata_nocorrection",
+      "n_reported": 50,
+      "ref_recovery_rate": 1.0,
+      "ref_hits": "6/6",
+      "known_null_fp": 0,
+      "perm_mean_fp": 3.875,
+      "noise_mean_fp": 9.375,
+      "split_strict_rep": 0.6940030404995361,
+      "split_loose_rep": 0.6940030404995361,
+      "bootstrap_jaccard": 0.6860896351266261
+    },
+    {
+      "dataset": "student_performance",
+      "n_rows": 395,
+      "n_cols": 33,
+      "system": "S3_veridata_full",
+      "n_reported": 86,
+      "ref_recovery_rate": 1.0,
+      "ref_hits": "4/4",
+      "known_null_fp": 0,
+      "perm_mean_fp": 1.4,
+      "noise_mean_fp": 1.4,
+      "split_strict_rep": 0.5866455069208806,
+      "split_loose_rep": 0.7274060021581659,
+      "bootstrap_jaccard": 0.46460941942155626
+    },
+    {
+      "dataset": "student_performance",
+      "n_rows": 395,
+      "n_cols": 33,
+      "system": "S2_veridata_nocorrection",
+      "n_reported": 158,
+      "ref_recovery_rate": 1.0,
+      "ref_hits": "4/4",
+      "known_null_fp": 0,
+      "perm_mean_fp": 14.6,
+      "noise_mean_fp": 16.8,
+      "split_strict_rep": 0.4298501979250865,
+      "split_loose_rep": 0.4298501979250865,
+      "bootstrap_jaccard": 0.5221146225067874
+    },
+    {
+      "dataset": "bank_marketing",
+      "n_rows": 41176,
+      "n_cols": 21,
+      "system": "S3_veridata_full",
+      "n_reported": 68,
+      "ref_recovery_rate": 1.0,
+      "ref_hits": "5/5",
+      "known_null_fp": 0,
+      "perm_mean_fp": 0.0,
+      "noise_mean_fp": 0.0,
+      "split_strict_rep": 0.9808123249299721,
+      "split_loose_rep": 1.0,
+      "bootstrap_jaccard": 0.9521048999309869
+    },
+    {
+      "dataset": "bank_marketing",
+      "n_rows": 41176,
+      "n_cols": 21,
+      "system": "S2_veridata_nocorrection",
+      "n_reported": 148,
+      "ref_recovery_rate": 1.0,
+      "ref_hits": "5/5",
+      "known_null_fp": 0,
+      "perm_mean_fp": 8.333333333333334,
+      "noise_mean_fp": 12.0,
+      "split_strict_rep": 0.9364465915190553,
+      "split_loose_rep": 0.9364465915190553,
+      "bootstrap_jaccard": 0.9096774193548387
+    }
+  ],
+  "details": {
+    "insurance": {
+      "blind_key": {
+        "system_B": "S3",
+        "system_A": "S2"
+      },
+      "perm": {
+        "S3_veridata_full": 0.0,
+        "S2_veridata_nocorrection": 1.625,
+        "n_seeds": 8
+      },
+      "noise": {
+        "S3_veridata_full": 0.0,
+        "S2_veridata_nocorrection": 6.25,
+        "n_seeds": 8
+      },
+      "split_half": {
+        "S3_veridata_full": {
+          "strict_replication": 0.7553571428571428,
+          "loose_replication": 0.9035714285714286
+        },
+        "S2_veridata_nocorrection": {
+          "strict_replication": 0.7450396825396826,
+          "loose_replication": 0.7450396825396826
+        }
+      },
+      "bootstrap": {
+        "S3_veridata_full": 0.6102195423623995,
+        "S2_veridata_nocorrection": 0.5790523464630608
+      }
+    },
+    "telco_churn": {
+      "blind_key": {
+        "system_B": "S3",
+        "system_A": "S2"
+      },
+      "perm": {
+        "S3_veridata_full": 0.0,
+        "S2_veridata_nocorrection": 6.0,
+        "n_seeds": 5
+      },
+      "noise": {
+        "S3_veridata_full": 0.0,
+        "S2_veridata_nocorrection": 12.4,
+        "n_seeds": 5
+      },
+      "split_half": {
+        "S3_veridata_full": {
+          "strict_replication": 0.994728128267689,
+          "loose_replication": 1.0
+        },
+        "S2_veridata_nocorrection": {
+          "strict_replication": 0.9910008271298594,
+          "loose_replication": 0.9910008271298594
+        }
+      },
+      "bootstrap": {
+        "S3_veridata_full": 0.9908152734778122,
+        "S2_veridata_nocorrection": 0.9494552912598276
+      }
+    },
+    "heart_disease": {
+      "blind_key": {
+        "system_B": "S3",
+        "system_A": "S2"
+      },
+      "perm": {
+        "S3_veridata_full": 1.0,
+        "S2_veridata_nocorrection": 3.875,
+        "n_seeds": 8
+      },
+      "noise": {
+        "S3_veridata_full": 2.375,
+        "S2_veridata_nocorrection": 9.375,
+        "n_seeds": 8
+      },
+      "split_half": {
+        "S3_veridata_full": {
+          "strict_replication": 0.7416087634713557,
+          "loose_replication": 0.7807490445128704
+        },
+        "S2_veridata_nocorrection": {
+          "strict_replication": 0.6940030404995361,
+          "loose_replication": 0.6940030404995361
+        }
+      },
+      "bootstrap": {
+        "S3_veridata_full": 0.6596854879232287,
+        "S2_veridata_nocorrection": 0.6860896351266261
+      }
+    },
+    "student_performance": {
+      "blind_key": {
+        "system_B": "S3",
+        "system_A": "S2"
+      },
+      "perm": {
+        "S3_veridata_full": 1.4,
+        "S2_veridata_nocorrection": 14.6,
+        "n_seeds": 5
+      },
+      "noise": {
+        "S3_veridata_full": 1.4,
+        "S2_veridata_nocorrection": 16.8,
+        "n_seeds": 5
+      },
+      "split_half": {
+        "S3_veridata_full": {
+          "strict_replication": 0.5866455069208806,
+          "loose_replication": 0.7274060021581659
+        },
+        "S2_veridata_nocorrection": {
+          "strict_replication": 0.4298501979250865,
+          "loose_replication": 0.4298501979250865
+        }
+      },
+      "bootstrap": {
+        "S3_veridata_full": 0.46460941942155626,
+        "S2_veridata_nocorrection": 0.5221146225067874
+      }
+    },
+    "bank_marketing": {
+      "blind_key": {
+        "system_B": "S3",
+        "system_A": "S2"
+      },
+      "perm": {
+        "S3_veridata_full": 0.0,
+        "S2_veridata_nocorrection": 8.333333333333334,
+        "n_seeds": 3
+      },
+      "noise": {
+        "S3_veridata_full": 0.0,
+        "S2_veridata_nocorrection": 12.0,
+        "n_seeds": 3
+      },
+      "split_half": {
+        "S3_veridata_full": {
+          "strict_replication": 0.9808123249299721,
+          "loose_replication": 1.0
+        },
+        "S2_veridata_nocorrection": {
+          "strict_replication": 0.9364465915190553,
+          "loose_replication": 0.9364465915190553
+        }
+      },
+      "bootstrap": {
+        "S3_veridata_full": 0.9521048999309869,
+        "S2_veridata_nocorrection": 0.9096774193548387
+      }
+    }
+  }
+}
