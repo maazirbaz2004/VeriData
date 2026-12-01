@@ -27,12 +27,31 @@ def render_overview(sess: Session | None) -> None:
     st.divider()
 
     # Column inspection table
-    st.markdown("#### Column Inventory & Types")
+    st.markdown("#### Column Inventory & Semantic Types")
+    schema = getattr(sess, "schema", {}) or {}
     col_records = []
     for col in sorted(df.columns):
+        entry = schema.get(col)
+        if entry is not None:
+            sem_type = (
+                entry.semantic_type.value
+                if hasattr(entry, "semantic_type") and hasattr(entry.semantic_type, "value")
+                else (entry.get("semantic_type", str(df[col].dtype)) if isinstance(entry, dict) else str(entry.semantic_type))
+            )
+            role = (
+                entry.role.value
+                if hasattr(entry, "role") and hasattr(entry.role, "value")
+                else (entry.get("role", "feature") if isinstance(entry, dict) else str(entry.role))
+            )
+        else:
+            sem_type = str(df[col].dtype)
+            role = "feature"
+
         col_records.append({
             "Column": col,
-            "Type": str(df[col].dtype),
+            "Semantic Type": sem_type,
+            "Role": role,
+            "Raw Dtype": str(df[col].dtype),
             "Unique Values": int(df[col].nunique()),
             "Missing Count": int(df[col].isna().sum()),
             "Missing %": f"{df[col].isna().mean() * 100:.1f}%",
