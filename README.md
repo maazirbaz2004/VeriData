@@ -1,8 +1,5 @@
 # VeriData — Trustworthy Agentic Data Scientist
 
-[![Live Demo](https://img.shields.io/badge/Live%20App-Streamlit%20Cloud-FF4B4B?logo=streamlit&logoColor=white)](https://veridata-bjhs8pqfemdajz5sbflwnh.streamlit.app/)
-
-> **Live Deployed Web App:** https://veridata-bjhs8pqfemdajz5sbflwnh.streamlit.app/
 > **Final Report:** [`final_report/FINAL_REPORT.md`](final_report/FINAL_REPORT.md) · [`final_report/FINAL_REPORT.html`](final_report/FINAL_REPORT.html)
 > **Evaluation Notebook (Executed):** [`notebooks/02_evaluation_and_experiments.ipynb`](notebooks/02_evaluation_and_experiments.ipynb)
 
@@ -50,7 +47,7 @@ Raw CSV Upload
   ▼ FactRegistry + Number Verifier + Language Linter + Okabe-Ito Charts
   │   -> Self-contained HTML/Markdown reports & verified LangGraph Chat
   │
-  ▼ Deployed Streamlit Web App (https://veridata-bjhs8pqfemdajz5sbflwnh.streamlit.app/)
+  ▼ Interactive Streamlit Web App (`streamlit run src/veridata/app/main.py`)
 ```
 
 Full architectural documentation: [`docs/architecture.md`](docs/architecture.md) · [`docs/stats_methods.md`](docs/stats_methods.md) · [`docs/user_guide.md`](docs/user_guide.md) · [`docs/privacy.md`](docs/privacy.md) · [`docs/limitations.md`](docs/limitations.md)
@@ -88,11 +85,17 @@ All evaluation code lives in [`src/veridata/evaluation/`](src/veridata/evaluatio
 
 ![E2 Component Ablation](final_report/figures/fig_e2_ablation.png)
 
-### 3.3 Calibration (`E3`), Number Verification (`E4`) & Chat Evaluation
+### 3.3 Calibration (`E3`), Number Verification (`E4`), Real Datasets (`E5`) & System Evaluations (`E6`–`E8`)
 
-- **Type-I Error & Dependence Calibration (`E3`):** Across 101 null calibration cells, assumption-aware selection kept **94.1%** of cells inside the `[0.04, 0.06] ± 2 MC SE` band (vs `87%` for naive parametric tests on 4-group skewed data where naive Type-I error hit `0.103`). BH controlled FDR at `~5%` across correlated blocks (`ρ ∈ {0.3, 0.6, 0.9}`), while BY provided a stricter fallback (`0.5–3.0%`).
-- **Number Verification (`E4`):** **100.0%** (`101/101`) of VeriData report narrations passed the Phase 5 `FactRegistry` number verifier with **0** hallucinated columns and **0** causal-language violations.
-- **Interactive Chat Router:** Evaluated on **85** gold questions across `insurance`, `telco_churn`, and `heart_disease` (`tests/gold/chat_questions.jsonl`) plus **12** multi-turn conversations (`configs/eval/chat_multiturn.jsonl`).
+- **Type-I Error & Dependence Calibration (`E3`):** Across 101 null calibration cells, assumption-aware selection kept **94.1%** of cells inside the `[0.04, 0.06] ± 2 MC SE` band (vs **88.1%** overall for naive parametric tests, and `86.7%` on `numeric_vs_categorical` where naive Type-I error hit `0.103`). BH controlled FDR at `~5%` across correlated blocks (`ρ ∈ {0.3, 0.6, 0.9}`), while BY provided a stricter fallback (`0.5–3.0%`).
+- **Number Verification (`E4`):** **100.0%** (`101/101`) of VeriData report narrations passed the Phase 5 `FactRegistry` number verifier (and **94.1%** passed independent recomputation) with **0** hallucinated columns and **0** causal-language violations.
+- **Real Datasets Reliability (`E5`):** Across all 5 public datasets (`insurance`, `telco_churn`, `heart_disease`, `student_performance`, `bank_marketing`), `S3_veridata_full` achieved **100.0%** reference-finding recovery (`22/22`) while cutting permuted-null and noise-column false positives to **0.00** on `insurance`, `telco_churn`, and `bank_marketing` (vs up to `14.60`–`16.80` FP without correction).
+
+![E5 Real Dataset Reliability](final_report/figures/fig_e5_real_reliability.png)
+
+- **Test-Selection Accuracy (`E6`):** Across 615 hypotheses, assumption-aware selection achieved **100.0%** acceptable-set accuracy vs **51.9%** for always-parametric and **70.7%** for always-nonparametric baselines.
+- **Interactive Chat Evaluation (`E7`):** Evaluated on **85** gold questions (`tests/gold/chat_questions.jsonl`) and **12** multi-turn conversations (`configs/eval/chat_multiturn.jsonl`): **95.3%** single-turn intent accuracy, **92.9%** argument accuracy, **81.1%** multi-turn intent accuracy, **88.2%** independent statistical answer correctness, **100.0%** verified-number rate, **0** causal-language violations, **100.0%** out-of-scope/injection refusal, clarification, duplicate-test suppression, and follow-up executability, at **238.2 ms** mean turn latency.
+- **Messy-Input Robustness (`E8`):** Across `clean_truth`, `messy_light`, `messy_default`, and `messy_heavy`, `S3_veridata_full` maintained **100.0%** planted recall and **20.0%** FDP vs planted (vs `33.3%`–`50.0%` FDP without correction).
 
 ---
 
@@ -132,7 +135,7 @@ GEMINI_API_KEY=your_gemini_api_key_here
 ```bash
 streamlit run src/veridata/app/main.py
 ```
-Open `http://localhost:8501`, pick a demo dataset (`Pure Noise`, `Insurance`, `Messy Synthetic`) or upload any CSV from `data/demo/`, click **Run Full Analysis Pipeline**, and explore the **Validated Findings**, **Naive vs. Validated**, **Rejected Patterns**, **Facts & Traceability**, and **Chat** tabs.
+Open `http://localhost:8501`, pick a demo dataset (`Pure Noise`, `Insurance`, `Messy Synthetic`) or upload any CSV from `data/demo/`, click **Run Full Analysis Pipeline**, and explore the **Overview**, **Validated Findings**, **Rejected Patterns**, **Naive vs. Validated**, **Chat**, **Facts & Traceability**, and **Report & Export** tabs.
 
 ### Step 4: Run CLI & Automated Tests
 ```bash
@@ -159,7 +162,7 @@ python -m veridata.cli final-report --suite core60 --split dev
 ## 7. Limitations & Conclusion
 
 - **Limitations:** VeriData tests observational bivariate associations (never causation), assumes independent rows, treats quadratic/interaction effects as opt-in, and notes that BH controls average list-wide FDR rather than guaranteeing per-item error < 5% near the `q = 0.05` boundary (see [`docs/limitations.md`](docs/limitations.md)).
-- **Conclusion:** By separating deterministic statistical tools, outcome-blind hypothesis enumeration, unified BH ledger accounting, and `FactRegistry` number verification from optional LLM phrasing/routing, VeriData reduces false discoveries from **70.7%** to **4.7%** while retaining **98.2%** recall on medium/large effects (`n >= 300`) and **100%** verified numeric grounding — delivering a practical, deployed web application for trustworthy automated data science.
+- **Conclusion:** By separating deterministic statistical tools, outcome-blind hypothesis enumeration, unified BH ledger accounting, and `FactRegistry` number verification from optional LLM phrasing/routing, VeriData reduces false discoveries from **70.7%** to **4.7%** while retaining **98.2%** recall on medium/large effects (`n >= 300`) and **100%** verified numeric grounding — delivering a practical interactive web application for trustworthy automated data science.
 
 ---
 
@@ -167,7 +170,7 @@ python -m veridata.cli final-report --suite core60 --split dev
 
 ```text
 VeriData/
-├── README.md                           # Project overview, live URL, results & run instructions
+├── README.md                           # Project overview, results & run instructions
 ├── requirements.txt  pyproject.toml    # All dependencies & `veridata` package config
 ├── .env.example                        # Template for GEMINI_API_KEY / ANTHROPIC_API_KEY
 ├── configs/                            # Global YAML, dataset configs, benchmark suites & versioned prompts
@@ -180,7 +183,7 @@ VeriData/
 │   ├── stats/  validation/                           # Fixed statistical tool library & BH ledger
 │   ├── reporting/                                    # FactRegistry, number verifier, linter & charts
 │   ├── agent/                                        # LangGraph batch/chat graphs, Gemini/Anthropic LLM
-│   ├── app/                                          # Deployed Streamlit web application
+│   ├── app/                                          # Interactive Streamlit web application
 │   ├── benchmark/  evaluation/                       # Planted-truth generator, E1-E8 evaluation & reports
 ├── docs/                               # Architecture, user guide, limitations, privacy, protocol, decisions
 ├── final_report/                       # FINAL_REPORT.md/.html, PHASE1_REPORT, numbers.json & figures/
